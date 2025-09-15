@@ -1,13 +1,13 @@
 'use client';
 
 import { useEffect } from 'react';
-import { KEYCLOAK_AUTH_URL } from '@app/constants/config';
+import {KEYCLOAK_AUTH_URL, KEYCLOAK_CLIENT_ID} from '@app/constants/config';
 
 export default function UnauthorizedPage() {
   useEffect(() => {
     const loginUrl = new URL(KEYCLOAK_AUTH_URL);
 
-    loginUrl.searchParams.set('client_id', 'nextjs-frontend');
+    loginUrl.searchParams.set('client_id', KEYCLOAK_CLIENT_ID);
     loginUrl.searchParams.set(
       'redirect_uri',
       window.location.origin + '/callback',

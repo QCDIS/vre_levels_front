@@ -1,7 +1,7 @@
 // middleware.ts
 import { NextRequest, NextResponse } from 'next/server';
 import { jwtVerify, importSPKI } from 'jose';
-import { KEYCLOAK_AUTH_URL, APP_BASE_URL } from '@app/constants/config';
+import { KEYCLOAK_AUTH_URL, KEYCLOAK_CLIENT_ID, APP_BASE_URL } from '@app/constants/config';
 
 const RS256_ALG = 'RS256';
 const PUBLIC_PATHS = ['/', '/favicon.ico', '/public', '/api/public'];
@@ -18,7 +18,7 @@ export async function middleware(request: NextRequest) {
 
   if (!token) {
     const loginUrl = new URL(KEYCLOAK_AUTH_URL);
-    loginUrl.searchParams.set('client_id', 'nextjs-frontend');
+    loginUrl.searchParams.set('client_id', KEYCLOAK_CLIENT_ID);
     loginUrl.searchParams.set('redirect_uri', `${APP_BASE_URL}/callback`);
     loginUrl.searchParams.set('response_type', 'code');
     loginUrl.searchParams.set('scope', 'openid');
